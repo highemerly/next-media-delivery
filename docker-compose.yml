@@ -12,7 +12,7 @@ services:
   # The origin for the integration tests (ORIGIN_BASE in scripts/test/lib.sh),
   # so they never fetch from the internet.
   origin:
-    image: nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    image: nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
     volumes:
       - ./assets:/usr/share/nginx/html:ro
     healthcheck:
@@ -25,7 +25,7 @@ services:
   # Serves ./assets as binary/octet-stream, reproducing object storage origins
   # (B2/S3) that mislabel media. Used by test 07 for Content-Type sniffing.
   octet-origin:
-    image: nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    image: nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
     volumes:
       - ./assets:/usr/share/nginx/html:ro
       - ./scripts/test/origin-nginx.conf:/etc/nginx/conf.d/default.conf:ro
